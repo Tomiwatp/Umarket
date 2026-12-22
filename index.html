@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umarket Store – Shop smarter, delivered smoothly</title>
+<meta name="description" content="Umarket is a responsive e-commerce storefront built with HTML5, CSS3, Bootstrap 5 and JavaScript, using the DummyJSON products API.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body id="top">
+<a class="visually-hidden-focusable" href="#products">Skip to products</a>
+
+<header class="sticky-top site-head">
+<nav class="navbar navbar-expand-lg" aria-label="Main navigation"><div class="container">
+  <a class="navbar-brand logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2.5 5H8v17a9 9 0 0 0 9 9h6a9 9 0 0 0 9-9V5" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="14" cy="36.5" r="2.6" fill="currentColor"/><circle cx="26" cy="36.5" r="2.6" fill="currentColor"/><g fill="#A7C9A2"><rect x="-3.25" y="-3.25" width="6.5" height="6.5" rx="1.3" transform="translate(15 10) rotate(-12)"/><rect x="-3.5" y="-3.5" width="7" height="7" rx="1.4" transform="translate(24.5 14) rotate(18)"/><rect x="-3" y="-3" width="6" height="6" rx="1.2" transform="translate(15.5 19.5) rotate(30)"/><rect x="-3" y="-3" width="6" height="6" rx="1.2" transform="translate(20.5 23) rotate(-20)"/></g></svg>Umarket</a>
+  <div class="d-flex align-items-center gap-2 order-lg-3">
+    <button class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#wishC" aria-label="Open wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-8-4.6-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.1c0 5.8-8 10.4-8 10.4z"/></svg><span class="bdg" id="wishN">0</span></button>
+    <button class="icon-btn" id="cartBtn" data-bs-toggle="offcanvas" data-bs-target="#cartC" aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg><span class="bdg" id="cartN">0</span></button>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv" aria-controls="nv" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
+  </div>
+  <div class="collapse navbar-collapse" id="nv">
+    <ul class="navbar-nav mx-lg-4"><li class="nav-item"><a class="nav-link" href="#products">Shop</a></li><li class="nav-item"><a class="nav-link" href="#deals">Deals</a></li><li class="nav-item"><a class="nav-link" href="#why">Why Umarket</a></li></ul>
+    <form class="ms-lg-auto search" role="search" id="searchForm"><label for="q" class="visually-hidden">Search products</label><input id="q" class="form-control" type="search" placeholder="Search phones, perfumes, shoes…" autocomplete="off"></form>
+  </div>
+</div></nav>
+</header>
+
+<main>
+<section class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="container position-relative"><div class="row align-items-center g-5">
+  <div class="col-lg-6 rv">
+    <span class="chip">New season · Free shipping over $100</span>
+    <h1>Everything you love, <em>delivered</em> smoothly.</h1>
+    <p class="lead-um">Browse thousands of products with live search, quick filters and a cart that remembers you. Simple, fast and made for every screen.</p>
+    <div class="d-flex flex-wrap gap-2"><a class="btn btn-um btn-lg" href="#products">Start shopping</a><a class="btn btn-ghost btn-lg" href="#deals">See deals</a></div>
+    <dl class="stats"><div><dt data-n="194">0</dt><dd>products</dd></div><div><dt data-n="24">0</dt><dd>categories</dd></div><div><dt data-n="30">0</dt><dd>day returns</dd></div></dl>
+  </div>
+  <div class="col-lg-6"><div class="stage" id="stage" aria-hidden="true"></div></div>
+</div></div></section>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="container py-5 rv" id="deals"><div class="promo">
+  <div><span class="chip chip-d">Limited offer</span><h2>Up to <em>30% off</em> this week’s best picks.</h2><p>Sorted by biggest discount, so the best deals are always first.</p></div>
+  <button class="btn btn-light btn-lg" id="dealBtn">Shop deals</button>
+</div></section>
+
+<section class="container py-5" id="products">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3 rv"><div><span class="chip">Catalogue</span><h2 class="sec-t">Shop <em>everything</em></h2></div>
+  <div class="d-flex align-items-center gap-2"><label for="sort" class="visually-hidden">Sort products</label><select id="sort" class="form-select"><option value="">Featured</option><option value="price:asc">Price: low to high</option><option value="price:desc">Price: high to low</option><option value="rating:desc">Top rated</option><option value="discountPercentage:desc">Biggest discount</option><option value="title:asc">Name: A to Z</option></select></div></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <p class="text-muted small my-3" id="count" aria-live="polite"></p>
+  <div id="state"></div>
+  <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3" id="grid"></div>
+  <nav class="mt-4" aria-label="Product pages"><ul class="pagination justify-content-center flex-wrap" id="pager"></ul></nav>
+</section>
+
+<section class="container py-5" id="why"><div class="row g-3 rv">
+  <div class="col-md-7"><div class="tile t-big"><h3>Fast, free delivery</h3><p>Orders over $100 ship free. Choose standard or express at checkout.</p><span class="big-n">24h</span></div></div>
+  <div class="col-md-5"><div class="tile t-sage"><h3>Secure checkout</h3><p>Validated forms and a simulated payment flow. No real card data is ever collected.</p></div></div>
+  <div class="col-md-5"><div class="tile t-cream"><h3>Easy returns</h3><p>Changed your mind? Return within 30 days.</p></div></div>
+  <div class="col-md-7"><div class="tile t-dark"><h3>Real products, real API</h3><p>Every product, price and rating is fetched live from the DummyJSON API.</p></div></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="container"><div class="row g-4">
+  <div class="col-lg-5"><a class="logo text-white" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2.5 5H8v17a9 9 0 0 0 9 9h6a9 9 0 0 0 9-9V5" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="14" cy="36.5" r="2.6" fill="currentColor"/><circle cx="26" cy="36.5" r="2.6" fill="currentColor"/></svg>Umarket</a><p class="mt-3">A responsive storefront built for the Microtech Africa capstone. Product data by DummyJSON.</p></div>
+  <div class="col-6 col-lg-3"><h4>Shop</h4><a href="#products">All products</a><a href="#deals">Deals</a><a href="#why">Why Umarket</a></div>
+  <div class="col-6 col-lg-4"><h4>Help</h4><a href="#products">Delivery</a><a href="#products">Returns</a><a href="https://dummyjson.com/docs/products" target="_blank" rel="noopener">API documentation</a></div>
+</div><p class="small mt-4 mb-0 opacity-75">© 2026 Umarket. Demo store, no real payments.</p></div></footer>
+
+<!-- Product details modal -->
+<div class="modal fade" id="pm" tabindex="-1" aria-labelledby="pmT" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header border-0"><h2 class="modal-title visually-hidden" id="pmT">Product details</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body" id="pmB"></div></div></div></div>
+
+<!-- Cart -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartC" aria-labelledby="cartT"><div class="offcanvas-header"><h2 class="h5 m-0" id="cartT">Your cart</h2><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body d-flex flex-column" id="cartB"></div></div>
+<!-- Wishlist -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="wishC" aria-labelledby="wishT"><div class="offcanvas-header"><h2 class="h5 m-0" id="wishT">Saved products</h2><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body" id="wishB"></div></div>
+
+<!-- Checkout -->
+<div class="modal fade" id="cm" tabindex="-1" aria-labelledby="cmT" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+<div class="modal-header"><h2 class="modal-title h5" id="cmT">Checkout</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+<form id="cf" novalidate><div class="modal-body"><div class="row g-3">
+ <div class="col-md-6"><label class="form-label" for="fn">Full name</label><input id="fn" class="form-control" required minlength="3" maxlength="60" pattern="[A-Za-zÀ-ÿ' .\-]{3,60}" autocomplete="name"><div class="invalid-feedback">Enter your full name (letters only).</div></div>
+ <div class="col-md-6"><label class="form-label" for="fe">Email</label><input id="fe" type="email" class="form-control" required autocomplete="email"><div class="invalid-feedback">Enter a valid email address.</div></div>
+ <div class="col-md-6"><label class="form-label" for="fp">Phone</label><input id="fp" type="tel" class="form-control" required pattern="\+?[0-9 ()\-]{7,16}" autocomplete="tel"><div class="invalid-feedback">Enter a valid phone number.</div></div>
+ <div class="col-md-6"><label class="form-label" for="fc">City</label><input id="fc" class="form-control" required minlength="2" autocomplete="address-level2"><div class="invalid-feedback">City is required.</div></div>
+ <div class="col-12"><label class="form-label" for="fa">Delivery address</label><input id="fa" class="form-control" required minlength="6" autocomplete="street-address"><div class="invalid-feedback">Enter your full delivery address.</div></div>
+ <div class="col-md-6"><label class="form-label" for="fd">Delivery</label><select id="fd" class="form-select"><option value="0">Standard (3–5 days)</option><option value="9.99">Express (1–2 days) +$9.99</option></select></div>
+ <div class="col-md-6"><label class="form-label" for="fy">Payment (simulated)</label><select id="fy" class="form-select" required><option value="">Choose…</option><option>Pay on delivery</option><option>Bank transfer</option></select><div class="invalid-feedback">Choose a payment method.</div></div>
+ <div class="col-12"><div class="form-check"><input id="ft" type="checkbox" class="form-check-input" required><label class="form-check-label" for="ft">I agree to the terms and understand this is a demo order.</label><div class="invalid-feedback">You must agree to continue.</div></div></div>
+ <div class="col-12"><div class="sumbox" id="cs"></div></div>
+</div></div>
+<div class="modal-footer"><button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Back</button><button class="btn btn-um" id="pay" type="submit">Place order</button></div></form>
+</div></div></div>
+
+<!-- Order confirmation -->
+<div class="modal fade" id="om" tabindex="-1" aria-labelledby="omT" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content text-center p-4"><div class="okc">✓</div><h2 class="h4" id="omT">Order confirmed</h2><p class="text-muted" id="omB"></p><button class="btn btn-um mx-auto" data-bs-dismiss="modal">Continue shopping</button></div></div></div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="toast" class="toast um-toast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body" id="toastB"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
